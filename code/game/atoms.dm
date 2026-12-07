@@ -1668,8 +1668,9 @@
 	if(isnull(user))
 		return
 
-	// Face directions on harm intent
-	if(user.face_mouse)
+	// Face directions on harm intent, except for if we're dragging and moving at the same time
+	var/mob/living/carbon/carbon_user = user
+	if(user.face_mouse && !(istype(carbon_user) && carbon_user.is_drag_walking()))
 		user.face_atom(src)
 
 	//Screentips
@@ -1683,20 +1684,7 @@
 
 /// Returns the atom name that should be used on screentip
 /atom/proc/get_screentip_name(client/hovering_client)
-	if(ishuman(src))
-		var/mob/living/carbon/human/guy = src
-		var/mob/client_mob = hovering_client.mob
-		var/datum/guestbook/guestbook = client_mob.mind?.guestbook
-		if(guestbook)
-			var/known_name = guestbook.get_known_name(client_mob, guy)
-			if(known_name)
-				return known_name
-			else
-				return guy.get_visible_name()
-		else
-			return guy.real_name
-	else
-		return name
+	return name
 
 ///Called whenever a player is spawned on the same turf as this atom.
 /atom/proc/join_player_here(mob/M)
