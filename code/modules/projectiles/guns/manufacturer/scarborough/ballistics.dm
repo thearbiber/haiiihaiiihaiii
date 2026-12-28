@@ -1277,7 +1277,7 @@ NO_MAG_GUN_HELPER(shotgun/automatic/bulldog)
 	base_icon_state = "bulldog_drum"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
 	caliber = "12ga"
-	max_ammo = 12
+	max_ammo = 14
 	w_class = WEIGHT_CLASS_NORMAL
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
